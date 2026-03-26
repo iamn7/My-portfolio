@@ -1,0 +1,275 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --cursor-size: 12px;
+    --cursor-border: 40px;
+    --transition-speed: 0.4s;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #050505;
+    color: #F8F3E8;
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  body.lenis {
+    height: auto;
+  }
+
+  ::selection {
+    background: rgba(0, 255, 209, 0.3);
+    color: #F8F3E8;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #00FFD1;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* Custom Cursor */
+  .cursor-dot {
+    width: var(--cursor-size);
+    height: var(--cursor-size);
+    background: #00FFD1;
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: difference;
+  }
+
+  .cursor-ring {
+    width: var(--cursor-border);
+    height: var(--cursor-border);
+    border: 1.5px solid rgba(0, 255, 209, 0.6);
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s, border-color 0.3s;
+  }
+
+  .cursor-dot.cursor-hover {
+    width: 6px;
+    height: 6px;
+    background: #FF3CAC;
+  }
+
+  .cursor-ring.cursor-hover {
+    width: 60px;
+    height: 60px;
+    border-color: rgba(255, 60, 172, 0.5);
+  }
+
+  /* Noise texture overlay */
+  .noise-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Gradient mesh background */
+  .gradient-mesh {
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 20%, rgba(0, 255, 209, 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 80%, rgba(123, 47, 255, 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 60, 172, 0.04) 0%, transparent 70%),
+      #050505;
+  }
+
+  /* Glow effects */
+  .glow-cyan {
+    text-shadow: 0 0 30px rgba(0, 255, 209, 0.5), 0 0 60px rgba(0, 255, 209, 0.2);
+  }
+
+  .glow-pink {
+    text-shadow: 0 0 30px rgba(255, 60, 172, 0.5);
+  }
+
+  .glow-box-cyan {
+    box-shadow: 0 0 20px rgba(0, 255, 209, 0.3), 0 0 60px rgba(0, 255, 209, 0.1);
+  }
+
+  .glow-box-pink {
+    box-shadow: 0 0 20px rgba(255, 60, 172, 0.3);
+  }
+
+  /* Glass card */
+  .glass-card {
+    background: rgba(15, 15, 26, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  /* Animated gradient border */
+  .gradient-border {
+    position: relative;
+  }
+
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, #00FFD1, #7B2FFF, #FF3CAC);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .gradient-border:hover::before {
+    opacity: 1;
+  }
+
+  /* Scroll progress bar */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #00FFD1, #7B2FFF, #FF3CAC);
+    z-index: 9997;
+    transition: width 0.1s linear;
+  }
+
+  /* Section title underline */
+  .section-underline {
+    position: relative;
+    display: inline-block;
+  }
+
+  .section-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 60%;
+    height: 2px;
+    background: linear-gradient(90deg, #00FFD1, transparent);
+  }
+
+  /* Typing cursor */
+  .typing-cursor::after {
+    content: '|';
+    animation: cursorBlink 1s step-end infinite;
+    color: #00FFD1;
+  }
+
+  /* Skill bar */
+  .skill-bar-fill {
+    transition: width 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  /* Timeline connector */
+  .timeline-line {
+    background: linear-gradient(180deg, #00FFD1, rgba(0, 255, 209, 0));
+  }
+
+  /* Form input */
+  .form-input {
+    background: rgba(15, 15, 26, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #F8F3E8;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    font-family: 'Outfit', sans-serif;
+  }
+
+  .form-input:focus {
+    outline: none;
+    border-color: rgba(0, 255, 209, 0.5);
+    box-shadow: 0 0 0 3px rgba(0, 255, 209, 0.1), 0 0 20px rgba(0, 255, 209, 0.1);
+  }
+
+  .form-input::placeholder {
+    color: #3A3A4A;
+  }
+
+  /* Magnetic button wrapper */
+  .magnetic-wrapper {
+    display: inline-block;
+  }
+}
+
+@layer utilities {
+  .text-gradient-cyan {
+    background: linear-gradient(135deg, #00FFD1, #7B2FFF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-pink {
+    background: linear-gradient(135deg, #FF3CAC, #7B2FFF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-full {
+    background: linear-gradient(135deg, #00FFD1 0%, #7B2FFF 50%, #FF3CAC 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .clip-diagonal {
+    clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+  }
+
+  .clip-diagonal-reverse {
+    clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .border-glow-cyan {
+    border-color: rgba(0, 255, 209, 0.3);
+    box-shadow: 0 0 10px rgba(0, 255, 209, 0.1);
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
